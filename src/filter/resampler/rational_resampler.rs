@@ -716,6 +716,37 @@ mod tests {
         // objects are automatically destroyed when they go out of scope
     }
 
+    // test errors and invalid configuration
+    #[test]
+    #[autotest_annotate(autotest_rresamp_config)]
+    fn test_rresamp_config() {
+        // rresamp_crcf_copy(NULL) has no equivalent: a Rust reference cannot be null
+
+        // test creating invalid objects; yagi's `new` has no semi-length
+        // parameter, so an empty coefficient slice is the equivalent of m = 0
+        let h = vec![0.0f32; 2 * 3 * 20];
+        assert!(RationalResampler::<Complex32, f32>::new(0, 5, &h).is_err()); // interp is 0
+        assert!(RationalResampler::<Complex32, f32>::new(3, 0, &h).is_err()); // decim is 0
+        assert!(RationalResampler::<Complex32, f32>::new(3, 5, &[]).is_err()); // filter length is 0
+        assert!(RationalResampler::<Complex32, f32>::new_kaiser(3, 5, 20, 99.0, 60.0).is_err()); // bandwidth > 0.5
+
+        // create valid object
+        // (rresamp_crcf_print() has no equivalent; the type implements Debug instead)
+        let mut resamp = RationalResampler::<Complex32, f32>::new_kaiser(30, 50, 20, 0.3, 60.0).unwrap();
+        resamp.set_scale(7.22);
+        assert_eq!(resamp.scale(), 7.22);
+
+        // get properties; liquid's get_delay() returns the semi-length m, which
+        // equals the prototype delay in input samples for a designed filter
+        assert_eq!(resamp.input_delay(), 20.0);
+        assert_eq!(resamp.block_len(), 10);
+        assert_eq!(resamp.rate(), 0.6);
+        assert_eq!(resamp.p(), 30);
+        assert_eq!(resamp.interp(), 3);
+        assert_eq!(resamp.q(), 50);
+        assert_eq!(resamp.decim(), 5);
+    }
+
     fn testbench_rresamp_crcf_num_output(interp: usize, decim: usize) {
         let mut resamp = RationalResampler::<Complex32, f32>::new_kaiser_simple(interp, decim).unwrap();
         let q = resamp.q();
