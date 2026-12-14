@@ -305,7 +305,6 @@ mod tests {
     }
 
     #[test]
-    #[autotest_annotate(autotest_fft_20)]
     fn test_fft_20() {
         fft_test_runner(&FFT_TEST_X20, &FFT_TEST_Y20, 20);
     }

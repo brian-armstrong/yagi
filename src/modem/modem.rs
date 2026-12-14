@@ -2288,7 +2288,6 @@ mod tests {
     }
 
     #[test]
-    #[autotest_annotate(autotest_demodstats_pi4dqpsk)]
     fn test_demodstats_pi4dqpsk() {
         modemcf_test_demodstats(ModulationScheme::Pi4Dqpsk);
     }
