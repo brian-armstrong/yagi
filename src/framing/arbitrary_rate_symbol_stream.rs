@@ -449,9 +449,10 @@ mod tests {
         gen_copy.write_samples(&mut buf_copy).unwrap();
 
         // compare result
-        // NOTE: this will fail as they have different symbol generators
-        //assert_eq!(buf_orig, buf_copy);
-        println!("WARNING: symstreamrcf_copy results ignored until common PRNG is used");
+        // NOTE: liquid skips this check because its symbol generator draws from
+        // the global rand(); here the symbols come from the modem's own
+        // m-sequence, which is cloned along with the rest of the state
+        assert_eq!(buf_orig, buf_copy);
 
         // objects are automatically destroyed when they go out of scope
     }
