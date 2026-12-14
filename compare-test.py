@@ -3,13 +3,16 @@ def parse_liquid_tests(lines):
     Example line:
          2[    0.04 ms]   PASS   passed    4/   4 checks (100.0%) agc_crcf_dc_gain_control
 
+    Example failing line:
+         2[    0.04 ms] <<FAIL>> passed    3/   4 checks ( 75.0%) agc_crcf_dc_gain_control
+
     Example module line:
     120: fskmodem:
     """
     import re
     from collections import defaultdict
 
-    TEST_RE = re.compile(r"^\s*\d+\[\s*\d+\.\d+ ms\]\s+(\w+)\s+passed\s+\d+/\s*\d+\s+checks\s+\(\s*\d+\.\d+%\)\s+(\w+)")
+    TEST_RE = re.compile(r"^\s*\d+\[\s*\d+\.\d+ ms\]\s+(PASS|<<FAIL>>)\s+passed\s+\d+/\s*\d+\s+checks\s+\(\s*\d+\.\d+%\)\s+(\w+)")
     MODULE_RE = re.compile(r"^(\d+): (\w+):$")
 
     module_map = defaultdict(list)
