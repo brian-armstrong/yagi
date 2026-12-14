@@ -429,14 +429,9 @@ mod tests {
     #[autotest_annotate(autotest_symstreamrcf_copy)]
     fn test_symstreamrcf_copy() {
         // create objects
-        let mut gen_orig = SymbolStream::new_linear(
-            FirFilterShape::Arkaiser,
-            5, // k = 1/0.2
-            17,
-            0.27,
-            ModulationScheme::Dpsk4,
-        )
-        .unwrap();
+        let mut gen_orig =
+            ArbitraryRateSymbolStream::new_linear(FirFilterShape::Arkaiser, 0.2, 17, 0.27, ModulationScheme::Dpsk4)
+                .unwrap();
 
         // allocate memory for buffers
         let buf_len = 1337;
