@@ -94,7 +94,6 @@ More than 95% of these tests are now ported and passing. yagi currently targets 
 Known gaps:
 
 - Most of `framing` is still unimplemented.
-- SPWATERFALL `fft` objects
 - `fec_sumproduct`
 - liquid's `benchmarks` are not yet implemented
 
