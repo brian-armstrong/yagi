@@ -915,8 +915,8 @@
 | rresamp_crcf_arkaiser_P5_Q3              | ✅ | ✅ |
 | rresamp_crcf_rrcos_P3_Q5                 | ✅ | ✅ |
 | rresamp_crcf_rrcos_P5_Q3                 | ✅ | ✅ |
-| rresamp_copy                             | ✅ | ❓ |
-| rresamp_config                           | ✅ | ❓ |
+| rresamp_copy                             | ✅ | ✅ |
+| rresamp_config                           | ✅ | ✅ |
 
 
 ## rresamp_crcf_partition
