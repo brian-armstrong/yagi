@@ -672,6 +672,50 @@ mod tests {
         test_rresamp_crcf("rrcos", 5, 3, 40, 0.2, 50.0);
     }
 
+    #[test]
+    #[autotest_annotate(autotest_rresamp_copy)]
+    fn test_rresamp_copy() {
+        // create resampler with rate P/Q
+        let (p, q, m) = (17, 23, 12);
+        let mut q0 = RationalResampler::<Complex32, f32>::new_kaiser(p, q, m, 0.4, 60.0).unwrap();
+        q0.set_scale(0.12345);
+
+        // create generator with default parameters
+        let mut gen = ArbitraryRateSymbolStream::new().unwrap();
+
+        // generate samples and push through resampler
+        // (liquid-dsp 1.6.0 passes buf_0 as the input here, reading past its end;
+        // fixed upstream in liquid-dsp 8d9030fa0, which uses buf as below)
+        let mut buf = vec![Complex32::new(0.0, 0.0); q]; // input buffer
+        let mut buf_0 = vec![Complex32::new(0.0, 0.0); p]; // output buffer (orig)
+        let mut buf_1 = vec![Complex32::new(0.0, 0.0); p]; // output buffer (copy)
+        for _ in 0..10 {
+            // generate block of samples
+            gen.write_samples(&mut buf).unwrap();
+
+            // resample
+            q0.execute(&buf, &mut buf_0).unwrap();
+        }
+
+        // copy object
+        let mut q1 = q0.clone();
+
+        // run samples through both resamplers in parallel
+        for _ in 0..60 {
+            // generate block of samples
+            gen.write_samples(&mut buf).unwrap();
+
+            // resample
+            q0.execute(&buf, &mut buf_0).unwrap();
+            q1.execute(&buf, &mut buf_1).unwrap();
+
+            // compare output
+            assert_eq!(buf_0, buf_1);
+        }
+
+        // objects are automatically destroyed when they go out of scope
+    }
+
     fn testbench_rresamp_crcf_num_output(interp: usize, decim: usize) {
         let mut resamp = RationalResampler::<Complex32, f32>::new_kaiser_simple(interp, decim).unwrap();
         let q = resamp.q();
