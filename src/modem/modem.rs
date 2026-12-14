@@ -917,8 +917,9 @@ impl Modem {
         let symbol_out = (self.demodulate_func)(self, symbol_in)?;
         let bps = self.bits_per_symbol;
         let gamma = 1.2 * self.constellation_size as f32;
-        let mut dmin_0 = vec![8.0; bps];
-        let mut dmin_1 = vec![8.0; bps];
+        // new_base() limits bps to MAX_MOD_BITS_PER_SYMBOL
+        let mut dmin_0 = [8.0f32; MAX_MOD_BITS_PER_SYMBOL];
+        let mut dmin_1 = [8.0f32; MAX_MOD_BITS_PER_SYMBOL];
 
         let d = ((symbol_in - self.x_hat) * (symbol_in - self.x_hat).conj()).re;
         for k in 0..bps {

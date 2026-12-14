@@ -42,8 +42,9 @@ impl Modem {
     fn demodulate_soft_arb(&mut self, symbol_in: Complex32, soft_bits: &mut [u8]) -> Result<u32> {
         let gamma = 1.2 * self.bits_per_symbol as f32;
 
-        let mut dmin_0 = vec![4.0; self.bits_per_symbol];
-        let mut dmin_1 = vec![4.0; self.bits_per_symbol];
+        // new_base() limits bits_per_symbol to MAX_MOD_BITS_PER_SYMBOL
+        let mut dmin_0 = [4.0f32; MAX_MOD_BITS_PER_SYMBOL];
+        let mut dmin_1 = [4.0f32; MAX_MOD_BITS_PER_SYMBOL];
         let mut dmin = f32::INFINITY;
         let mut s = 0;
         for (index, symbol) in self.symbol_map.as_ref().unwrap().iter().enumerate() {
