@@ -243,7 +243,7 @@ where
         Ok(())
     }
 
-    /// Stores a center frequency in cycles per sample.
+    /// Stores a center frequency in hertz.
     ///
     /// The value is only stored. No method reads it, and it does not affect
     /// the transform.
