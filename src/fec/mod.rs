@@ -24,6 +24,7 @@ mod fec;
 mod interleaver;
 mod packetizer;
 mod scheme;
+mod sumproduct;
 
 pub use codec::{
     golay2412_decode_symbol, golay2412_encode_symbol, hamming1511_decode_symbol, hamming1511_encode_symbol,
@@ -39,3 +40,4 @@ pub use fec::Fec;
 pub use interleaver::Interleaver;
 pub use packetizer::{packetizer_compute_dec_msg_len, packetizer_compute_enc_msg_len, Packetizer, PACKETIZER_VERSION};
 pub use scheme::FecScheme;
+pub use sumproduct::{SumProductDecoder, SumProductStatus};

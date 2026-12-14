@@ -198,6 +198,12 @@ impl<T: Default + Copy + PartialEq + std::fmt::Display + One + Add<Output = T>> 
         (self.m, self.n)
     }
 
+    // stored entries of `row` as (column, value), in increasing column order
+    pub(crate) fn row_entries(&self, row: usize) -> impl Iterator<Item = (usize, T)> + '_ {
+        let len = self.num_mlist[row];
+        self.mlist[row][..len].iter().zip(&self.mvals[row][..len]).map(|(&c, &v)| (c as usize, v))
+    }
+
     /// Sets every stored value to `T::default()`.
     ///
     /// The entries stay stored, so [`Self::isset`] still reports them and

@@ -95,7 +95,6 @@ Known gaps:
 
 - Most of `framing` is still unimplemented.
 - SPWATERFALL `fft` objects
-- `fec_sumproduct`
 - liquid's `benchmarks` are not yet implemented
 
 yagi will likely not port liquid's `examples` and `sandbox` binaries.
