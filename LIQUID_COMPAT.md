@@ -489,12 +489,12 @@
 ## spwaterfall
 | Test | Liquid | Yagi |
 | ---- | ------ | ---- |
-| spwaterfall_invalid_config               | ✅ | ❓ |
-| spwaterfallcf_noise_440                  | ✅ | ❓ |
-| spwaterfallcf_noise_1024                 | ✅ | ❓ |
-| spwaterfallcf_noise_1200                 | ✅ | ❓ |
-| spwaterfall_operation                    | ✅ | ❓ |
-| spwaterfall_copy                         | ✅ | ❓ |
+| spwaterfall_invalid_config               | ✅ | ✅ |
+| spwaterfallcf_noise_440                  | ✅ | ✅ |
+| spwaterfallcf_noise_1024                 | ✅ | ✅ |
+| spwaterfallcf_noise_1200                 | ✅ | ✅ |
+| spwaterfall_operation                    | ✅ | ✅ |
+| spwaterfall_copy                         | ✅ | ✅ |
 | spwaterfall_gnuplot                      | ✅ | ❓ |
 
 
