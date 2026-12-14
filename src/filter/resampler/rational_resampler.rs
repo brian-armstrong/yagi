@@ -95,9 +95,9 @@ where
     ///
     /// # Errors
     ///
-    /// Returns an error when either rate factor is zero, `bandwidth` is
-    /// nonfinite, zero or above 0.5, or `stopband_attenuation` is zero or
-    /// negative.
+    /// Returns an error when either rate factor or `filter_semi_length` is
+    /// zero, `bandwidth` is nonfinite, zero or above 0.5, or
+    /// `stopband_attenuation` is zero or negative.
     ///
     /// # Panics
     ///
@@ -129,6 +129,10 @@ where
         } else {
             bandwidth
         };
+
+        if filter_semi_length == 0 {
+            return Err(Error::Config("filter semi-length must be greater than zero".into()));
+        }
 
         let h_len = 2 * interpolation_factor * filter_semi_length + 1;
         let hf = filter::fir::design::fir_design_kaiser(
@@ -165,8 +169,9 @@ where
     ///
     /// # Errors
     ///
-    /// Returns an error when either rate factor is zero or the selected
-    /// prototype rejects `filter_semi_length` or `excess_bandwidth`.
+    /// Returns an error when either rate factor or `filter_semi_length` is
+    /// zero, or the selected prototype rejects `filter_semi_length` or
+    /// `excess_bandwidth`.
     ///
     /// # Panics
     ///
@@ -183,6 +188,10 @@ where
         let gcd = gcd(interpolation_factor, decimation_factor)?;
         let interpolation_factor = interpolation_factor / gcd;
         let decimation_factor = decimation_factor / gcd;
+
+        if filter_semi_length == 0 {
+            return Err(Error::Config("filter semi-length must be greater than zero".into()));
+        }
 
         let is_decimating = interpolation_factor < decimation_factor;
         let prototype_rate = if is_decimating { decimation_factor } else { interpolation_factor };
@@ -850,5 +859,26 @@ mod tests {
         assert_eq!(&actual[..6], &expected);
         assert_eq!(&actual[6..], &[-9.0, -9.0]);
         assert_eq!(q.execute_block(&[], &mut actual).unwrap(), 0);
+    }
+
+    #[test]
+    fn test_rresamp_zero_filter_semi_length() {
+        // liquid's rresamp_crcf_create() rejects a filter semi-length of zero,
+        // so the designed-filter constructors must too, for every prototype
+        type R = RationalResampler<Complex32, f32>;
+        assert!(matches!(R::new_kaiser(3, 5, 0, 0.3, 60.0), Err(Error::Config(_))));
+        assert!(matches!(R::new_kaiser(30, 50, 0, 0.3, 60.0), Err(Error::Config(_))));
+        use FirFilterShape::*;
+        for shape in [
+            Kaiser, Pm, Rcos, Fexp, Fsech, Farcsech, Arkaiser, Rkaiser, Rrcos, Hm3, Gmsktx, Gmskrx, Rfexp, Rfsech,
+            Rfarcsech,
+        ] {
+            assert!(matches!(R::new_prototype(shape, 3, 5, 0, 0.3), Err(Error::Config(_))), "{shape:?} 3/5");
+            assert!(matches!(R::new_prototype(shape, 5, 3, 0, 0.3), Err(Error::Config(_))), "{shape:?} 5/3");
+        }
+
+        // one is the smallest valid semi-length
+        assert!(R::new_kaiser(3, 5, 1, 0.3, 60.0).is_ok());
+        assert!(R::new_prototype(Kaiser, 3, 5, 1, 0.3).is_ok());
     }
 }
