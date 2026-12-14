@@ -38,6 +38,36 @@ lazy_static = "1.5.0"
 rand = "0.8.5"
 test_macro = { path = "test_macro" }
 
+# criterion benchmarks; the library itself has no #[bench] functions, and
+# keeping it out of `cargo bench` lets criterion options such as
+# `--save-baseline` pass through to every bench binary
+[lib]
+bench = false
+
+[[bench]]
+name = "dotprod"
+harness = false
+
+[[bench]]
+name = "fec"
+harness = false
+
+[[bench]]
+name = "fft"
+harness = false
+
+[[bench]]
+name = "filter"
+harness = false
+
+[[bench]]
+name = "modem"
+harness = false
+
+[[bench]]
+name = "nco"
+harness = false
+
 [features]
 simd = ["fec/simd"]
 # reproduce liquid-dsp behavior where yagi otherwise diverges from it
